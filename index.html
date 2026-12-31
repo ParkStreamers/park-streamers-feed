@@ -80,8 +80,9 @@
       .next-btn,.all-btn{min-height:44px;border-radius:999px;padding:10px 16px;font-family:Poppins,sans-serif;font-weight:700;font-size:.9rem;cursor:pointer}
       .next-btn{background:var(--gold);color:#fff;border:0} .next-btn:hover{background:#97771a}
       .all-btn{background:#fff;color:var(--navy);border:2px solid var(--line)}
-      .full-card{margin-top:22px} .full-card h3{font-family:Poppins,sans-serif;color:var(--navy);font-size:.95rem;margin:0 0 8px}
-      .full-card img{border-radius:12px;max-width:340px;width:100%;box-shadow:var(--shadow)}
+      .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1e36}
+      .player.has-video::after{display:none}
+      .player.has-video .player-meta{display:none}
 
       .page-foot{text-align:center;color:var(--grey);font-size:.88rem;margin:26px 0 4px} .page-foot a{font-weight:600}
       [hidden]{display:none !important}
@@ -146,14 +147,11 @@
           <div class="player-col">
             <div class="player" id="playerBox">
               <img class="bg" id="playerImg" src="media/story1-card.jpg" alt="Park Streamers card for this story" />
+              <video id="playerVideo" controls preload="metadata" poster="media/story1-card.jpg" src="media/story1-video.mp4" hidden></video>
               <div class="player-meta">
                 <p id="playerTitle"></p>
                 <small id="playerSub">Park Streamers Blog • December 31, 2026</small>
               </div>
-            </div>
-            <div class="full-card" id="fullCardWrap">
-              <h3>The finished card for this story</h3>
-              <img id="fullCardImg" src="media/story1-card.jpg" alt="Finished Park Streamers card for this story" />
             </div>
           </div>
           <div class="article-col">
@@ -184,9 +182,8 @@
     "title": "Disneyland Resort Closes Early on New Year's Day",
     "date": "December 31, 2026",
     "img": "media/story1-card.jpg",
-    "cardImg": "media/story1-card.jpg",
+    "video": "media/story1-video.mp4",
     "cardAlt": "Park Streamers card: Disneyland Resort Closes Early on New Year's Day — Park Streamers Blog, December 31, 2026",
-    "showCard": true,
     "body": [
       "Disneyland Resort is closing early on New Year's Day, Friday, January 1, 2027, because of the storm rolling in. Disneyland Park closes at 10 p.m. instead of midnight, Disney California Adventure closes at 8 p.m. instead of 11 p.m., and Downtown Disney closes at 11 p.m. Disney notified guests through the Disneyland app, and heavy rain with possible localized flooding is expected on Friday.",
       "Tonight's New Year's Eve hours are unchanged — Disneyland Park is open until 2 a.m. and California Adventure until 1 a.m. — so the early night only affects January 1 plans."
@@ -205,9 +202,8 @@
     "title": "Magic Mountain Closure Extended Through January 1",
     "date": "December 31, 2026",
     "img": "media/story2-card.jpg",
-    "cardImg": "media/story2-card.jpg",
+    "video": "media/story2-video.mp4",
     "cardAlt": "Park Streamers card: Magic Mountain Closure Extended Through January 1 — Park Streamers Blog, December 31, 2026",
-    "showCard": true,
     "body": [
       "Six Flags Magic Mountain's weather closure has been extended. Six Flags says the park will remain closed through Friday, January 1, 2027, due to forecasted inclement weather, after closing December 30 and 31 and cancelling its New Year's Eve celebration.",
       "Unused tickets dated December 30, December 31 or January 1 can be used on any public operating day through January 31, 2027. Holiday in the Park is scheduled to run on select dates through January 3."
@@ -224,9 +220,7 @@
     "title": "Ride Closures & Openings — Week of Dec 28, 2026–Jan 3, 2027",
     "date": "December 31, 2026",
     "img": "media/story3-board.png",
-    "cardImg": "media/story3-board.png",
     "cardAlt": "Park Streamers Hangout News Board: Ride Closures & Openings, week of December 28, 2026 to January 3, 2027",
-    "showCard": true,
     "body": [
       "Ride Closures & Openings for the week of December 28, 2026–January 3, 2027. Matterhorn Bobsleds at Disneyland Park is closing soon: it closes Monday, February 8, 2027 for refurbishment, and no reopening date has been announced — Sunday, February 7 is the last day to ride.",
       "At Knott's Berry Farm, two rides are closed for refurbishment: Supreme Scream, which Knott's lists as reopening Saturday, January 23, 2027, and Jaguar!, whose reopening date is still to be announced. Knott's did not announce closure start dates for either ride."
@@ -251,18 +245,30 @@
           document.getElementById('readerTitle').textContent = s.title;
           document.getElementById('readerDate').textContent = s.date;
           document.getElementById('playerTitle').textContent = s.title;
-          var pImg = document.getElementById('playerImg'); pImg.src = s.img; pImg.alt = s.cardAlt;
+          var box = document.getElementById('playerBox');
+          var pImg = document.getElementById('playerImg');
+          var vid = document.getElementById('playerVideo');
+          if(s.video){
+            box.classList.add('has-video');
+            pImg.hidden = true;
+            vid.hidden = false;
+            vid.poster = s.img;
+            if(vid.getAttribute('src') !== s.video){ vid.src = s.video; vid.load(); }
+          } else {
+            if(!vid.paused) vid.pause();
+            vid.removeAttribute('src'); vid.load(); vid.hidden = true;
+            box.classList.remove('has-video');
+            pImg.hidden = false; pImg.src = s.img; pImg.alt = s.cardAlt;
+          }
           var body = document.getElementById('readerBody'); body.innerHTML='';
           s.body.forEach(function(t){ var p=document.createElement('p'); p.className='story'; p.textContent=t; body.appendChild(p); });
           var facts = document.getElementById('readerFacts'); facts.innerHTML='';
           s.facts.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; facts.appendChild(li); });
-          var wrap = document.getElementById('fullCardWrap');
-          if(s.showCard){ wrap.hidden=false; var ci=document.getElementById('fullCardImg'); ci.src=s.cardImg; ci.alt=s.cardAlt; } else { wrap.hidden=true; }
           grid.hidden = true; reader.hidden = false;
           window.scrollTo({top:0, behavior:'smooth'});
           document.getElementById('backBtn').focus();
         }
-        function closeReader(){ reader.hidden=true; grid.hidden=false; window.scrollTo({top:0, behavior:'smooth'}); }
+        function closeReader(){ var vid=document.getElementById('playerVideo'); if(vid && !vid.paused) vid.pause(); reader.hidden=true; grid.hidden=false; window.scrollTo({top:0, behavior:'smooth'}); }
 
         var openers = document.querySelectorAll('[data-open]');
         for(var i=0;i<openers.length;i++){ openers[i].addEventListener('click', function(){ openStory(this.getAttribute('data-open')); }); }
