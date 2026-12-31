@@ -1,3 +1,278 @@
-Park Streamers feed test page
-Updated by Muse at 12:47 PM PT on December 31, 2026, with the new key.
-If you can read this, Muse can update this page.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Park Streamers News Feed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      :root{
+        --navy:#15345c; --navy-deep:#0f2949; --gold:#a9851f; --gold-bright:#c39a2b;
+        --ink:#24313f; --grey:#5c6a78; --page:#edf1f5; --card:#ffffff; --line:#d9e1ea;
+        --shadow:0 1px 3px rgba(21,52,92,.07), 0 12px 30px rgba(21,52,92,.10);
+        --shadow-hover:0 2px 6px rgba(21,52,92,.10), 0 20px 40px rgba(21,52,92,.16);
+        --radius:14px;
+      }
+      *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:var(--page);color:var(--ink);font-family:"Source Sans 3",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.5}
+      img{display:block;max-width:100%} a{color:var(--navy)} button{font:inherit}
+      .wrap{max-width:1180px;margin:0 auto;padding:22px 18px 30px}
+
+      .feed-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin:2px 2px 18px}
+      .feed-head .titles{min-width:240px}
+      .feed-kicker{font-family:Poppins,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+      .feed-head h1{font-family:Poppins,sans-serif;font-weight:800;color:var(--navy);font-size:clamp(1.55rem,3.4vw,2.1rem);line-height:1.15;margin:0;letter-spacing:.04em;text-transform:uppercase}
+      .feed-head .sub{margin:5px 0 0;color:var(--grey);font-size:1rem}
+      .follow-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:Poppins,sans-serif;font-weight:600;font-size:.92rem;color:#fff;background:var(--navy);text-decoration:none;padding:10px 18px;border-radius:999px;white-space:nowrap}
+      .follow-link:hover{background:var(--navy-deep)} .follow-link:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+      .follow-link svg{width:17px;height:17px;flex:none}
+
+      .hero{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:var(--radius);overflow:hidden;color:var(--ink);box-shadow:var(--shadow);margin-bottom:20px;padding:0;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+      .hero:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)} .hero:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+      .hero img{width:100%;aspect-ratio:21/10;object-fit:cover}
+      .hero-body{padding:20px 26px 24px}
+      .kicker{font-family:Poppins,sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+      .hero h2,.hero .hero-title{display:block;font-family:Poppins,sans-serif;font-weight:800;color:var(--navy);font-size:clamp(1.5rem,3.6vw,2.35rem);line-height:1.18;margin:0 0 10px}
+      .hero .excerpt{margin:0;color:#54626f;font-size:clamp(1rem,2vw,1.18rem);line-height:1.5;max-width:62ch}
+      .card-foot{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:14px;font-size:.9rem;color:var(--grey)}
+      .read-cta{font-family:Poppins,sans-serif;font-weight:700;color:#fff;background:var(--navy);padding:8px 14px;border-radius:999px;font-size:.85rem}
+      .read-cta .arrow{color:#f3d27a}
+
+      .cards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      .f-card{display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--navy-deep);box-shadow:var(--shadow);cursor:pointer;text-align:left;position:relative;transition:transform .18s ease, box-shadow .18s ease}
+      .f-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)} .f-card:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+      .f-card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+      .f-card .tap-hint{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(15,41,73,.92);color:#fff;border-radius:999px;padding:8px 12px;font-family:Poppins,sans-serif;font-weight:600;font-size:.82rem;text-align:center}
+      .f-card .tap-hint b{color:#f3d27a}
+
+      .feed-note{text-align:center;color:var(--grey);font-size:.92rem;margin:22px auto 0;max-width:68ch}
+      .feed-note strong{color:var(--navy)}
+
+      .reader{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+      .reader-top{padding:16px 20px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+      .back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:9px 16px;font-family:Poppins,sans-serif;font-weight:700;font-size:.9rem;cursor:pointer}
+      .back-btn:hover{background:var(--navy);color:#fff}
+      .reader-badge{font-family:Poppins,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+      .reader-grid{display:grid;grid-template-columns:380px 1fr;gap:0}
+      .player-col{padding:20px 0 20px 20px}
+      .player{position:relative;border-radius:14px;overflow:hidden;background:#0b1e36;aspect-ratio:4/5;max-height:560px;width:100%}
+      .player img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .player::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,41,73,0), rgba(15,41,73,.55))}
+      .player-meta{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;color:#fff;pointer-events:none}
+      .player-meta p{margin:0;font-family:Poppins,sans-serif;font-weight:700;line-height:1.25;font-size:1rem}
+      .player-meta small{opacity:.9}
+      .article-col{padding:22px 26px 26px}
+      .article-col h2{font-family:Poppins,sans-serif;font-weight:800;color:var(--navy);font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.15;margin:6px 0 10px}
+      .byline{color:var(--grey);font-size:.92rem;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 14px}
+      .byline strong{color:var(--navy)}
+      .article-col p.story{color:#334454;font-size:1.06rem;line-height:1.65;margin:0 0 14px}
+      .article-col p.story:first-of-type{font-size:1.14rem;color:#24313f}
+      .fact-box{background:#f2f6fa;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:18px 0}
+      .fact-box h3{font-family:Poppins,sans-serif;color:var(--navy);margin:0 0 6px;font-size:.95rem}
+      .fact-box ul{margin:0;padding-left:18px;color:#42505e} .fact-box li{margin:4px 0}
+      .reader-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+      .next-btn,.all-btn{min-height:44px;border-radius:999px;padding:10px 16px;font-family:Poppins,sans-serif;font-weight:700;font-size:.9rem;cursor:pointer}
+      .next-btn{background:var(--gold);color:#fff;border:0} .next-btn:hover{background:#97771a}
+      .all-btn{background:#fff;color:var(--navy);border:2px solid var(--line)}
+      .full-card{margin-top:22px} .full-card h3{font-family:Poppins,sans-serif;color:var(--navy);font-size:.95rem;margin:0 0 8px}
+      .full-card img{border-radius:12px;max-width:340px;width:100%;box-shadow:var(--shadow)}
+
+      .page-foot{text-align:center;color:var(--grey);font-size:.88rem;margin:26px 0 4px} .page-foot a{font-weight:600}
+      [hidden]{display:none !important}
+      @media (max-width:980px){.reader-grid{grid-template-columns:1fr} .player-col{padding:16px 16px 0} .player{aspect-ratio:4/5;max-height:none} .article-col{padding:18px 18px 22px}}
+      @media (max-width:760px){.cards-row{grid-template-columns:1fr}}
+      @media (max-width:640px){.hero img{aspect-ratio:4/3}}
+      @media (max-width:520px){.wrap{padding:14px 10px 24px} .hero-body{padding:16px 16px 18px} .follow-link{width:100%;justify-content:center}}
+      @media (prefers-reduced-motion:reduce){.hero,.f-card{transition:none} .hero:hover,.f-card:hover{transform:none}}
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="top">
+
+      <header class="feed-head">
+        <div class="titles">
+          <p class="feed-kicker">Park Streamers</p>
+          <h1>Latest News</h1>
+          <p class="sub">Thursday, December 31, 2026 · Tap any story to read the full story</p>
+        </div>
+        <a class="follow-link" href="https://www.instagram.com/parkstreamers/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="currentColor" stroke="none"/></svg>
+          Follow @parkstreamers
+        </a>
+      </header>
+
+      <!-- ============ GRID VIEW ============ -->
+      <div id="gridView">
+        <button class="hero" type="button" data-open="disneyland-early-close" aria-label="Read: Disneyland Resort Closes Early on New Year's Day">
+          <img src="media/story1-hero.jpg" alt="Sleeping Beauty Castle at Disneyland Park, reflected in the castle moat" />
+          <span class="hero-body" style="display:block">
+            <span class="kicker" style="display:block">Disneyland Resort • Park Hours</span>
+            <span class="hero-title">Disneyland Resort Closes Early on New Year&#8217;s Day</span>
+            <span class="excerpt" style="display:block">Disneyland Resort is closing early on New Year&#8217;s Day, Friday, January 1, 2027, because of the storm rolling in.</span>
+            <span class="card-foot" style="display:flex">
+              <span>Park Streamers Blog • December 31, 2026</span>
+              <span class="read-cta">Read the story <span class="arrow">→</span></span>
+            </span>
+          </span>
+        </button>
+
+        <div class="cards-row">
+          <button class="f-card" type="button" data-open="magic-mountain-closure" aria-label="Read: Magic Mountain Closure Extended Through January 1">
+            <img src="media/story2-card.jpg" alt="Park Streamers card: Magic Mountain Closure Extended Through January 1 — Six Flags says the park will remain closed through Friday, January 1, 2027 for forecasted inclement weather. Park Streamers Blog, December 31, 2026" loading="lazy" />
+            <span class="tap-hint"><b>Tap to read</b> · full story</span>
+          </button>
+          <button class="f-card" type="button" data-open="ride-closures-board" aria-label="Read: Ride Closures &amp; Openings — week of December 28, 2026 to January 3, 2027">
+            <img src="media/story3-board.png" alt="Park Streamers Hangout News Board: Ride Closures &amp; Openings for the week of December 28, 2026 to January 3, 2027 — Matterhorn Bobsleds closing soon, Supreme Scream and Jaguar! closed. Park Streamers Blog, December 31, 2026" loading="lazy" />
+            <span class="tap-hint"><b>Tap to read</b> · full story</span>
+          </button>
+        </div>
+
+        <p class="feed-note">Tap any story to read the full story right here in the feed.</p>
+      </div>
+
+      <!-- ============ READER VIEW ============ -->
+      <article class="reader" id="readerView" hidden aria-live="polite">
+        <div class="reader-top">
+          <button class="back-btn" id="backBtn" type="button">← Back to all stories</button>
+          <span class="reader-badge">Park Streamers Blog</span>
+        </div>
+        <div class="reader-grid">
+          <div class="player-col">
+            <div class="player" id="playerBox">
+              <img class="bg" id="playerImg" src="media/story1-card.jpg" alt="Park Streamers card for this story" />
+              <div class="player-meta">
+                <p id="playerTitle"></p>
+                <small id="playerSub">Park Streamers Blog • December 31, 2026</small>
+              </div>
+            </div>
+            <div class="full-card" id="fullCardWrap">
+              <h3>The finished card for this story</h3>
+              <img id="fullCardImg" src="media/story1-card.jpg" alt="Finished Park Streamers card for this story" />
+            </div>
+          </div>
+          <div class="article-col">
+            <p class="kicker" id="readerKicker"></p>
+            <h2 id="readerTitle"></h2>
+            <div class="byline"><span><strong>Park Streamers Blog</strong> • <span id="readerDate">December 31, 2026</span></span></div>
+            <div id="readerBody"></div>
+            <div class="fact-box">
+              <h3>At a glance</h3>
+              <ul id="readerFacts"></ul>
+            </div>
+            <div class="reader-actions">
+              <button class="next-btn" id="nextBtn" type="button">Next story →</button>
+              <button class="all-btn" id="allBtn" type="button">← See all stories</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <p class="page-foot">News by Park Streamers · <a href="https://www.instagram.com/parkstreamers/" target="_blank" rel="noopener">@parkstreamers on Instagram</a> · Feed styled for the Park Streamers Blog</p>
+    </main>
+
+    <script>
+      (function(){
+        var stories = {
+  "disneyland-early-close": {
+    "kicker": "Disneyland Resort • Park Hours",
+    "title": "Disneyland Resort Closes Early on New Year's Day",
+    "date": "December 31, 2026",
+    "img": "media/story1-card.jpg",
+    "cardImg": "media/story1-card.jpg",
+    "cardAlt": "Park Streamers card: Disneyland Resort Closes Early on New Year's Day — Park Streamers Blog, December 31, 2026",
+    "showCard": true,
+    "body": [
+      "Disneyland Resort is closing early on New Year's Day, Friday, January 1, 2027, because of the storm rolling in. Disneyland Park closes at 10 p.m. instead of midnight, Disney California Adventure closes at 8 p.m. instead of 11 p.m., and Downtown Disney closes at 11 p.m. Disney notified guests through the Disneyland app, and heavy rain with possible localized flooding is expected on Friday.",
+      "Tonight's New Year's Eve hours are unchanged — Disneyland Park is open until 2 a.m. and California Adventure until 1 a.m. — so the early night only affects January 1 plans."
+    ],
+    "facts": [
+      "Disneyland Park — closes 10 p.m. Fri, Jan 1, 2027 (was midnight)",
+      "Disney California Adventure — closes 8 p.m. (was 11 p.m.)",
+      "Downtown Disney — closes 11 p.m.",
+      "Reason: forecasted heavy rain / inclement weather",
+      "Guests notified via the Disneyland app",
+      "New Year's Eve hours tonight (Dec 31) unchanged"
+    ]
+  },
+  "magic-mountain-closure": {
+    "kicker": "Six Flags Magic Mountain • Park Closure",
+    "title": "Magic Mountain Closure Extended Through January 1",
+    "date": "December 31, 2026",
+    "img": "media/story2-card.jpg",
+    "cardImg": "media/story2-card.jpg",
+    "cardAlt": "Park Streamers card: Magic Mountain Closure Extended Through January 1 — Park Streamers Blog, December 31, 2026",
+    "showCard": true,
+    "body": [
+      "Six Flags Magic Mountain's weather closure has been extended. Six Flags says the park will remain closed through Friday, January 1, 2027, due to forecasted inclement weather, after closing December 30 and 31 and cancelling its New Year's Eve celebration.",
+      "Unused tickets dated December 30, December 31 or January 1 can be used on any public operating day through January 31, 2027. Holiday in the Park is scheduled to run on select dates through January 3."
+    ],
+    "facts": [
+      "Six Flags Magic Mountain — closed through Fri, Jan 1, 2027",
+      "Reason: forecasted inclement weather",
+      "Tickets dated Dec 30, Dec 31 or Jan 1 valid on any public operating day through Jan 31, 2027",
+      "Holiday in the Park runs on select dates through Jan 3"
+    ]
+  },
+  "ride-closures-board": {
+    "kicker": "Hangout News Board • Ride Closures & Openings",
+    "title": "Ride Closures & Openings — Week of Dec 28, 2026–Jan 3, 2027",
+    "date": "December 31, 2026",
+    "img": "media/story3-board.png",
+    "cardImg": "media/story3-board.png",
+    "cardAlt": "Park Streamers Hangout News Board: Ride Closures & Openings, week of December 28, 2026 to January 3, 2027",
+    "showCard": true,
+    "body": [
+      "Ride Closures & Openings for the week of December 28, 2026–January 3, 2027. Matterhorn Bobsleds at Disneyland Park is closing soon: it closes Monday, February 8, 2027 for refurbishment, and no reopening date has been announced — Sunday, February 7 is the last day to ride.",
+      "At Knott's Berry Farm, two rides are closed for refurbishment: Supreme Scream, which Knott's lists as reopening Saturday, January 23, 2027, and Jaguar!, whose reopening date is still to be announced. Knott's did not announce closure start dates for either ride."
+    ],
+    "facts": [
+      "Matterhorn Bobsleds (Disneyland Park) — CLOSING SOON: closes Feb 8, 2027; reopens TBA; last day to ride Feb 7",
+      "Supreme Scream (Knott's Berry Farm) — CLOSED; reopens Jan 23, 2027",
+      "Jaguar! (Knott's Berry Farm) — CLOSED; reopening TBA"
+    ]
+  }
+};
+        var order = ["disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
+        var current = null;
+
+        var grid = document.getElementById('gridView');
+        var reader = document.getElementById('readerView');
+
+        function openStory(id){
+          var s = stories[id]; if(!s) return;
+          current = id;
+          document.getElementById('readerKicker').textContent = s.kicker;
+          document.getElementById('readerTitle').textContent = s.title;
+          document.getElementById('readerDate').textContent = s.date;
+          document.getElementById('playerTitle').textContent = s.title;
+          var pImg = document.getElementById('playerImg'); pImg.src = s.img; pImg.alt = s.cardAlt;
+          var body = document.getElementById('readerBody'); body.innerHTML='';
+          s.body.forEach(function(t){ var p=document.createElement('p'); p.className='story'; p.textContent=t; body.appendChild(p); });
+          var facts = document.getElementById('readerFacts'); facts.innerHTML='';
+          s.facts.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; facts.appendChild(li); });
+          var wrap = document.getElementById('fullCardWrap');
+          if(s.showCard){ wrap.hidden=false; var ci=document.getElementById('fullCardImg'); ci.src=s.cardImg; ci.alt=s.cardAlt; } else { wrap.hidden=true; }
+          grid.hidden = true; reader.hidden = false;
+          window.scrollTo({top:0, behavior:'smooth'});
+          document.getElementById('backBtn').focus();
+        }
+        function closeReader(){ reader.hidden=true; grid.hidden=false; window.scrollTo({top:0, behavior:'smooth'}); }
+
+        var openers = document.querySelectorAll('[data-open]');
+        for(var i=0;i<openers.length;i++){ openers[i].addEventListener('click', function(){ openStory(this.getAttribute('data-open')); }); }
+        document.getElementById('backBtn').addEventListener('click', closeReader);
+        document.getElementById('allBtn').addEventListener('click', closeReader);
+        document.getElementById('nextBtn').addEventListener('click', function(){
+          if(!current) return; var idx = order.indexOf(current); var next = order[(idx+1)%order.length]; openStory(next);
+        });
+        document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !reader.hidden) closeReader(); });
+      })();
+    </script>
+  </body>
+</html>
