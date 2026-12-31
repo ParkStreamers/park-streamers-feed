@@ -83,6 +83,8 @@
       .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1e36}
       .player.has-video::after{display:none}
       .player.has-video .player-meta{display:none}
+      .player.has-static::after{display:none}
+      .player.has-static .player-meta{display:none}
 
       .page-foot{text-align:center;color:var(--grey);font-size:.88rem;margin:26px 0 4px} .page-foot a{font-weight:600}
       [hidden]{display:none !important}
@@ -130,7 +132,6 @@
           </button>
           <button class="f-card" type="button" data-open="ride-closures-board" aria-label="Read: Ride Closures &amp; Openings — week of December 28, 2026 to January 3, 2027">
             <img src="media/story3-board.png" alt="Park Streamers Hangout News Board: Ride Closures &amp; Openings for the week of December 28, 2026 to January 3, 2027 — Matterhorn Bobsleds closing soon, Supreme Scream and Jaguar! closed. Park Streamers Blog, December 31, 2026" loading="lazy" />
-            <span class="tap-hint"><b>Tap to read</b> · full story</span>
           </button>
         </div>
 
@@ -249,7 +250,7 @@
           var pImg = document.getElementById('playerImg');
           var vid = document.getElementById('playerVideo');
           if(s.video){
-            box.classList.add('has-video');
+            box.classList.add('has-video'); box.classList.remove('has-static');
             pImg.hidden = true;
             vid.hidden = false;
             vid.poster = s.img;
@@ -257,7 +258,7 @@
           } else {
             if(!vid.paused) vid.pause();
             vid.removeAttribute('src'); vid.load(); vid.hidden = true;
-            box.classList.remove('has-video');
+            box.classList.remove('has-video'); box.classList.add('has-static');
             pImg.hidden = false; pImg.src = s.img; pImg.alt = s.cardAlt;
           }
           var body = document.getElementById('readerBody'); body.innerHTML='';
