@@ -102,7 +102,7 @@
         <div class="titles">
           <p class="feed-kicker">Park Streamers</p>
           <h1>Latest News</h1>
-          <p class="sub">Thursday, December 31, 2026 · Tap any story to read the full story</p>
+          <p class="sub">Friday, January 1, 2027 · Tap any story to read the full story</p>
         </div>
         <a class="follow-link" href="https://www.instagram.com/parkstreamers/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="currentColor" stroke="none"/></svg>
@@ -112,20 +112,24 @@
 
       <!-- ============ GRID VIEW ============ -->
       <div id="gridView">
-        <button class="hero" type="button" data-open="disneyland-early-close" aria-label="Read: Disneyland Resort Closes Early on New Year's Day">
-          <img src="media/story1-hero.jpg" alt="Sleeping Beauty Castle at Disneyland Park, reflected in the castle moat" />
+        <button class="hero" type="button" data-open="happy-new-year-2027" aria-label="Read: Happy New Year 2027!">
+          <img src="media/happy-new-year-hero.jpg" alt="Fireworks, balloons and a midnight clock celebrating the New Year" />
           <span class="hero-body" style="display:block">
-            <span class="kicker" style="display:block">Disneyland Resort • Park Hours</span>
-            <span class="hero-title">Disneyland Resort Closes Early on New Year&#8217;s Day</span>
-            <span class="excerpt" style="display:block">Disneyland Resort is closing early on New Year&#8217;s Day, Friday, January 1, 2027, because of the storm rolling in.</span>
+            <span class="kicker" style="display:block">Park Streamers Hangout &#8226; Happy New Year</span>
+            <span class="hero-title">Happy New Year 2027!</span>
+            <span class="excerpt" style="display:block">Happy New Year from the Park Streamers Hangout! Danny, Cordy and Bob thank you for hanging out with us in 2026 &#8212; every podcast, every stream, every park day.</span>
             <span class="card-foot" style="display:flex">
-              <span>Park Streamers Blog • December 31, 2026</span>
-              <span class="read-cta">Read the story <span class="arrow">→</span></span>
+              <span>Park Streamers Blog &#8226; January 1, 2027</span>
+              <span class="read-cta">Read the story <span class="arrow">&#8594;</span></span>
             </span>
           </span>
         </button>
 
         <div class="cards-row">
+          <button class="f-card" type="button" data-open="disneyland-early-close" aria-label="Read: Disneyland Resort Closes Early on New Year&#8217;s Day">
+            <img src="media/story1-card.jpg" alt="Park Streamers card: Disneyland Resort Closes Early on New Year&#8217;s Day &#8212; Park Streamers Blog, December 31, 2026" loading="lazy" />
+            <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
+          </button>
           <button class="f-card" type="button" data-open="magic-mountain-closure" aria-label="Read: Magic Mountain Closure Extended Through January 1">
             <img src="media/story2-card.jpg" alt="Park Streamers card: Magic Mountain Closure Extended Through January 1 — Six Flags says the park will remain closed through Friday, January 1, 2027 for forecasted inclement weather. Park Streamers Blog, December 31, 2026" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> · full story</span>
@@ -178,6 +182,23 @@
     <script>
       (function(){
         var stories = {
+  "happy-new-year-2027": {
+    "kicker": "Park Streamers Hangout \u2022 Happy New Year",
+    "title": "Happy New Year 2027!",
+    "date": "January 1, 2027",
+    "img": "media/happy-new-year-card.jpg",
+    "video": "media/happy-new-year-video.mp4",
+    "cardAlt": "Park Streamers card: Happy New Year 2027! \u2014 Park Streamers Blog, January 1, 2027",
+    "body": [
+      "Happy New Year from all of us at the Park Streamers Hangout \u2014 Danny, Cordy and Bob. Thank you for hanging out with us in 2026 \u2014 every podcast, every stream, every park day we shared.",
+      "Here is to a magical 2027 filled with new rides, new lands and many more hangouts together. Happy New Year!"
+    ],
+    "facts": [
+      "Happy New Year 2027 from Danny, Cordy and Bob",
+      "Thank you for hanging out with us in 2026",
+      "Here is to a magical 2027 of new rides, new lands and more hangouts together"
+    ]
+  },
   "disneyland-early-close": {
     "kicker": "Disneyland Resort • Park Hours",
     "title": "Disneyland Resort Closes Early on New Year's Day",
@@ -233,7 +254,7 @@
     ]
   }
 };
-        var order = ["disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
+        var order = ["happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
         var current = null;
 
         var grid = document.getElementById('gridView');
