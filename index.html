@@ -133,6 +133,10 @@
         </button>
 
         <div class="cards-row">
+          <button class="f-card" type="button" data-open="disneyland-hours-update" aria-label="Read: Update: Disneyland Now Closes at 8 Tonight Too">
+            <img src="media/disneyland-hours-update-card.jpg" alt="Park Streamers card: Update: Disneyland Now Closes at 8 Tonight Too &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
+            <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
+          </button>
           <button class="f-card" type="button" data-open="aulani-cashless" aria-label="Read: Aulani Is Now Cashless">
             <img src="media/aulani-cashless-card.jpg" alt="Park Streamers card: Aulani Is Now Cashless &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
@@ -141,14 +145,14 @@
             <img src="media/wdw-hours-card.jpg" alt="Park Streamers card: Disney World Adds Late-January Park Hours &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
           </button>
-          <button class="f-card" type="button" data-open="pins-changes-january" aria-label="Read: Two Pin-Buying Changes Arrive in January">
-            <img src="media/pins-changes-card.jpg" alt="Park Streamers Hangout News Board: Two Pin-Buying Changes in January &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
-            <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
-          </button>
         </div>
 
         <div class="archive">
           <h3>More Stories</h3>
+          <button class="archive-btn" type="button" data-open="pins-changes-january" aria-label="Read: Two Pin-Buying Changes Arrive in January">
+            <span class="a-title">Two Pin-Buying Changes Arrive in January</span>
+            <span class="a-date">January 1, 2027</span>
+          </button>
           <button class="archive-btn" type="button" data-open="josh-damaro-runs-disney" aria-label="Read: Josh D'Amaro Now Runs Disney On His Own">
             <span class="a-title">Josh D'Amaro Now Runs Disney On His Own</span>
             <span class="a-date">January 1, 2027</span>
@@ -218,6 +222,23 @@
     <script>
       (function(){
         var stories = {
+  "disneyland-hours-update": {
+    "kicker": "Disneyland Resort \u2022 Park Hours",
+    "title": "Update: Disneyland Now Closes at 8 Tonight Too",
+    "date": "January 1, 2027",
+    "img": "media/disneyland-hours-update-card.jpg",
+    "video": "media/disneyland-hours-update-video.mp4",
+    "cardAlt": "Park Streamers card: Update: Disneyland Now Closes at 8 Tonight Too \u2014 Park Streamers Blog, January 1, 2027",
+    "body": [
+      "An update to yesterday's Disneyland Resort hours post: Disney's official park calendar now lists Disneyland Park closing at 8 p.m. tonight, Friday, January 1, 2027 \u2014 not the 10 p.m. close we posted yesterday. Disney California Adventure also closes at 8 p.m., so both parks wrap up at the same time tonight. The Downtown Disney District stays open later, until 10 p.m. If you're at the resort today, plan your evening around the earlier finish and get those last rides in sooner than expected. This update replaces the hours in our December 31 post."
+    ],
+    "facts": [
+      "Disneyland Park: 8 a.m.\u20138 p.m., Friday, January 1, 2027 (updated \u2014 yesterday's post said a 10 p.m. close)",
+      "Disney California Adventure: 8 a.m.\u20138 p.m. (unchanged)",
+      "Downtown Disney District: 7 a.m.\u201310 p.m.",
+      "Updates: December 31, 2026 post, \"Disneyland Resort Closes Early on New Year's Day\""
+    ]
+  },
   "aulani-cashless": {
     "kicker": "Aulani \u2022 Resort News",
     "title": "Aulani Is Now Cashless",
@@ -400,7 +421,7 @@
     ]
   }
 };
-        var order = ["seaworld-san-diego-closed", "aulani-cashless", "wdw-late-january-hours", "pins-changes-january", "josh-damaro-runs-disney", "rose-parade-2027", "happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
+        var order = ["seaworld-san-diego-closed", "disneyland-hours-update", "aulani-cashless", "wdw-late-january-hours", "pins-changes-january", "josh-damaro-runs-disney", "rose-parade-2027", "happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
         var current = null;
 
         var grid = document.getElementById('gridView');
