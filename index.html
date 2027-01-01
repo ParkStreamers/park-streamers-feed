@@ -133,6 +133,10 @@
         </button>
 
         <div class="cards-row">
+          <button class="f-card" type="button" data-open="rose-parade-2027" aria-label="Read: Disney's Rose Parade Entries Roll Saturday, January 2">
+            <img src="media/rose-parade-card.jpg" alt="Park Streamers card: Disney's Rose Parade Entries Roll Saturday, January 2 &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
+            <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
+          </button>
           <button class="f-card" type="button" data-open="happy-new-year-2027" aria-label="Read: Happy New Year 2027!">
             <img src="media/happy-new-year-card.jpg" alt="Park Streamers card: Happy New Year 2027! &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
@@ -141,16 +145,17 @@
             <img src="media/story1-card.jpg" alt="Park Streamers card: Disneyland Resort Closes Early on New Year&#8217;s Day &#8212; Park Streamers Blog, December 31, 2026" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
           </button>
-          <button class="f-card" type="button" data-open="magic-mountain-closure" aria-label="Read: Magic Mountain Closure Extended Through January 1">
-            <img src="media/story2-card.jpg" alt="Park Streamers card: Magic Mountain Closure Extended Through January 1 — Six Flags says the park will remain closed through Friday, January 1, 2027 for forecasted inclement weather. Park Streamers Blog, December 31, 2026" loading="lazy" />
-            <span class="tap-hint"><b>Tap to read</b> · full story</span>
-          </button>
+          
           
         </div>
 
         
         <div class="archive">
           <h3>More Stories</h3>
+          <button class="archive-btn" type="button" data-open="magic-mountain-closure" aria-label="Read: Magic Mountain Closure Extended Through January 1">
+            <span class="a-title">Magic Mountain Closure Extended Through January 1</span>
+            <span class="a-date">December 31, 2026</span>
+          </button>
           <button class="archive-btn" type="button" data-open="ride-closures-board" aria-label="Read: Ride Closures &amp; Openings — week of December 28, 2026 to January 3, 2027">
             <span class="a-title">Ride Closures &amp; Openings — Week of Dec 28, 2026–Jan 3, 2027</span>
             <span class="a-date">December 31, 2026</span>
@@ -200,6 +205,26 @@
     <script>
       (function(){
         var stories = {
+  "rose-parade-2027": {
+      "kicker": "Disneyland Resort \u2022 Rose Parade",
+      "title": "Disney's Rose Parade Entries Roll Saturday, January 2",
+      "date": "January 1, 2027",
+      "img": "media/rose-parade-card.jpg",
+      "video": "media/rose-parade-video.mp4",
+      "cardAlt": "Park Streamers card: Disney's Rose Parade Entries Roll Saturday, January 2 \u2014 Park Streamers Blog, January 1, 2027",
+      "body": [
+          "Confirmed: Disney's Rose Parade entries roll Saturday, January 2 at 8 a.m. PST in Pasadena. After the January 1 weather postponement, the Tournament of Roses confirmed on December 31 that the parade takes place Saturday, January 2 at 8 a.m. PST. Disney has a three-entry run right near the front of the official lineup:",
+          "\u2022 #8 \u2014 The Valley Hunt Club: the carriage and horses are provided by Circle D Ranch for the Disneyland Resort.\n\u2022 #9 \u2014 Disneyland Resort's Circle D Ranch makes its Rose Parade debut, with Percherons, Belgians and Clydesdales.\n\u2022 #10 \u2014 ESPN and The Walt Disney Company present \"Disney's Going to the Super Bowl!\": Mickey in a football game-day look, Minnie as a cheerleader, Disneyland Main Street Vehicles following behind, and young flag football players from local Boys & Girls Clubs for ESPN's Take Back Sports.",
+          "The entry builds to Super Bowl LXI on Sunday, February 14, 2027 on ESPN, ABC and Disney+. Watching from home Saturday morning? Disney's whole run comes early in the parade, so be settled in by 8 a.m. PST."
+      ],
+      "facts": [
+          "Parade: Rose Parade, Pasadena \u2014 confirmed Saturday, January 2, 2027 at 8 a.m. PST (postponed from January 1 for weather)",
+          "#8: The Valley Hunt Club \u2014 carriage and horses provided by Circle D Ranch for the Disneyland Resort",
+          "#9: Disneyland Resort's Circle D Ranch \u2014 Rose Parade debut (Percherons, Belgians, Clydesdales)",
+          "#10: ESPN and The Walt Disney Company, \"Disney's Going to the Super Bowl!\" \u2014 Mickey and Minnie in game-day looks, Main Street Vehicles follow",
+          "Building to: Super Bowl LXI, Sunday, February 14, 2027 on ESPN, ABC and Disney+"
+      ]
+  },
   "pins-changes-january": {
     "kicker": "Disney Springs \u2022 Pins",
     "title": "Two Pin-Buying Changes Arrive in January",
@@ -291,7 +316,7 @@
     ]
   }
 };
-        var order = ["pins-changes-january", "happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
+        var order = ["pins-changes-january", "rose-parade-2027", "happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
         var current = null;
 
         var grid = document.getElementById('gridView');
