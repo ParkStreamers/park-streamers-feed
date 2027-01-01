@@ -86,6 +86,13 @@
       .player.has-static::after{display:none}
       .player.has-static .player-meta{display:none}
 
+
+      .archive{margin-top:22px}
+      .archive h3{font-family:Poppins,sans-serif;font-weight:700;color:var(--navy);font-size:1.05rem;margin:0 0 10px}
+      .archive-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);margin-bottom:10px}
+      .archive-btn:hover{box-shadow:var(--shadow-hover)}
+      .archive-btn .a-title{font-family:Poppins,sans-serif;font-weight:600;color:var(--navy)}
+      .archive-btn .a-date{color:var(--grey);font-size:.9rem;white-space:nowrap}
       .page-foot{text-align:center;color:var(--grey);font-size:.88rem;margin:26px 0 4px} .page-foot a{font-weight:600}
       [hidden]{display:none !important}
       @media (max-width:980px){.reader-grid{grid-template-columns:1fr} .player-col{padding:16px 16px 0} .player{aspect-ratio:4/5;max-height:none} .article-col{padding:18px 18px 22px}}
@@ -112,12 +119,12 @@
 
       <!-- ============ GRID VIEW ============ -->
       <div id="gridView">
-        <button class="hero" type="button" data-open="happy-new-year-2027" aria-label="Read: Happy New Year 2027!">
-          <img src="media/happy-new-year-hero.jpg" alt="Fireworks, balloons and a midnight clock celebrating the New Year" />
+        <button class="hero" type="button" data-open="pins-changes-january" aria-label="Read: Two Pin-Buying Changes Arrive in January">
+          <img src="media/pins-changes-hero.jpg" alt="Disney's Pin Traders shop at Disney Springs, where a Cast Member trades pins with a family in front of the pin wall" />
           <span class="hero-body" style="display:block">
-            <span class="kicker" style="display:block">Park Streamers Hangout &#8226; Happy New Year</span>
-            <span class="hero-title">Happy New Year 2027!</span>
-            <span class="excerpt" style="display:block">Happy New Year from the Park Streamers Hangout! Danny, Cordy and Bob thank you for hanging out with us in 2026 &#8212; every podcast, every stream, every park day.</span>
+            <span class="kicker" style="display:block">Disney Springs &#8226; Pins</span>
+            <span class="hero-title">Two Pin-Buying Changes Arrive in January</span>
+            <span class="excerpt" style="display:block">Two pin-buying changes arrive in January, and both are worth knowing before your next pin drop. Starting Tuesday, January 5, 2027, Tuesday pin releases at Disney's Pin Traders in Disney Springs will use a virtual queue in the My Disney Experience app.</span>
             <span class="card-foot" style="display:flex">
               <span>Park Streamers Blog &#8226; January 1, 2027</span>
               <span class="read-cta">Read the story <span class="arrow">&#8594;</span></span>
@@ -126,6 +133,10 @@
         </button>
 
         <div class="cards-row">
+          <button class="f-card" type="button" data-open="happy-new-year-2027" aria-label="Read: Happy New Year 2027!">
+            <img src="media/happy-new-year-card.jpg" alt="Park Streamers card: Happy New Year 2027! &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
+            <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
+          </button>
           <button class="f-card" type="button" data-open="disneyland-early-close" aria-label="Read: Disneyland Resort Closes Early on New Year&#8217;s Day">
             <img src="media/story1-card.jpg" alt="Park Streamers card: Disneyland Resort Closes Early on New Year&#8217;s Day &#8212; Park Streamers Blog, December 31, 2026" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
@@ -134,8 +145,15 @@
             <img src="media/story2-card.jpg" alt="Park Streamers card: Magic Mountain Closure Extended Through January 1 — Six Flags says the park will remain closed through Friday, January 1, 2027 for forecasted inclement weather. Park Streamers Blog, December 31, 2026" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> · full story</span>
           </button>
-          <button class="f-card" type="button" data-open="ride-closures-board" aria-label="Read: Ride Closures &amp; Openings — week of December 28, 2026 to January 3, 2027">
-            <img src="media/story3-board.png" alt="Park Streamers Hangout News Board: Ride Closures &amp; Openings for the week of December 28, 2026 to January 3, 2027 — Matterhorn Bobsleds closing soon, Supreme Scream and Jaguar! closed. Park Streamers Blog, December 31, 2026" loading="lazy" />
+          
+        </div>
+
+        
+        <div class="archive">
+          <h3>More Stories</h3>
+          <button class="archive-btn" type="button" data-open="ride-closures-board" aria-label="Read: Ride Closures &amp; Openings — week of December 28, 2026 to January 3, 2027">
+            <span class="a-title">Ride Closures &amp; Openings — Week of Dec 28, 2026–Jan 3, 2027</span>
+            <span class="a-date">December 31, 2026</span>
           </button>
         </div>
 
@@ -182,6 +200,25 @@
     <script>
       (function(){
         var stories = {
+  "pins-changes-january": {
+    "kicker": "Disney Springs \u2022 Pins",
+    "title": "Two Pin-Buying Changes Arrive in January",
+    "date": "January 1, 2027",
+    "img": "media/pins-changes-card.jpg",
+    "video": "media/pins-changes-video.mp4",
+    "cardAlt": "Park Streamers Hangout News Board: Two Pin-Buying Changes in January \u2014 Park Streamers Blog, January 1, 2027",
+    "body": [
+      "Two pin-buying changes arrive in January, and both are worth knowing before your next pin drop. Starting Tuesday, January 5, 2027, Tuesday pin releases at Disney's Pin Traders in Disney Springs will use a virtual queue in the My Disney Experience app, opening at 6 a.m. for guests within about 45 miles of Disney Springs. Boarding groups are called from 9:30 a.m., and purchases are limited to two of each featured item.",
+      "Separately, Disney's January 2027 pin release posters for both Walt Disney World and Disneyland state that discounts do not apply to limited edition pins, so passholder and DVC discounts will not come off limited edition pins."
+    ],
+    "facts": [
+      "Disney's Pin Traders (Disney Springs) \u2014 Tuesday pin releases move to a virtual queue starting Tuesday, January 5, 2027",
+      "Join in the My Disney Experience app from 6 a.m., within about 45 miles of Disney Springs",
+      "Boarding groups called from 9:30 a.m.; limit of two per featured item",
+      "Disney's January 2027 pin posters: discounts do not apply to limited edition pins",
+      "Applies at both Walt Disney World and Disneyland Resort"
+    ]
+  },
   "happy-new-year-2027": {
     "kicker": "Park Streamers Hangout \u2022 Happy New Year",
     "title": "Happy New Year 2027!",
@@ -254,7 +291,7 @@
     ]
   }
 };
-        var order = ["happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
+        var order = ["pins-changes-january", "happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
         var current = null;
 
         var grid = document.getElementById('gridView');
