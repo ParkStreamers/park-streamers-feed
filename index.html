@@ -133,6 +133,10 @@
         </button>
 
         <div class="cards-row">
+          <button class="f-card" type="button" data-open="six-flags-2027-opening-dates" aria-label="Read: Six Flags Sets 2027 Opening Dates">
+            <img src="media/six-flags-opening-dates-card.jpg" alt="Park Streamers card: Six Flags Sets 2027 Opening Dates &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
+            <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
+          </button>
           <button class="f-card" type="button" data-open="ohana-kona-reopen" aria-label="Read: 'Ohana and Kona Cafe Reopen After Surprise Closure">
             <img src="media/ohana-kona-card.jpg" alt="Park Streamers card: 'Ohana and Kona Cafe Reopen After Surprise Closure &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
@@ -141,14 +145,14 @@
             <img src="media/seaworld-closed-card.jpg" alt="Park Streamers card: SeaWorld San Diego Is Closed Today, January 1 &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
             <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
           </button>
-          <button class="f-card" type="button" data-open="disneyland-hours-update" aria-label="Read: Update: Disneyland Now Closes at 8 Tonight Too">
-          <img src="media/disneyland-hours-update-card.jpg" alt="Park Streamers card: Update: Disneyland Now Closes at 8 Tonight Too &#8212; Park Streamers Blog, January 1, 2027" loading="lazy" />
-          <span class="tap-hint"><b>Tap to read</b> &#183; full story</span>
-          </button>
         </div>
 
         <div class="archive">
           <h3>More Stories</h3>
+          <button class="archive-btn" type="button" data-open="disneyland-hours-update" aria-label="Read: Update: Disneyland Now Closes at 8 Tonight Too">
+            <span class="a-title">Update: Disneyland Now Closes at 8 Tonight Too</span>
+            <span class="a-date">January 1, 2027</span>
+          </button>
           <button class="archive-btn" type="button" data-open="aulani-cashless" aria-label="Read: Aulani Is Now Cashless">
             <span class="a-title">Aulani Is Now Cashless</span>
             <span class="a-date">January 1, 2027</span>
@@ -230,6 +234,25 @@
     <script>
       (function(){
         var stories = {
+  "six-flags-2027-opening-dates": {
+    "kicker": "Six Flags Parks \u2022 Opening Dates",
+    "title": "Six Flags Sets 2027 Opening Dates",
+    "date": "January 1, 2027",
+    "img": "media/six-flags-opening-dates-card.jpg",
+    "video": "media/six-flags-opening-dates-video.mp4",
+    "cardAlt": "Park Streamers card: Six Flags Sets 2027 Opening Dates \u2014 Park Streamers Blog, January 1, 2027",
+    "body": [
+      "Opening dates are now out for nearly every seasonal Six Flags park in North America, and several parks are starting a little earlier than last year. Six Flags Over Texas opens the season on February 13, more than two weeks earlier than in 2026, and Cedar Point, Dorney Park and Kings Dominion each move up about a week. The date with the most meaning on the list is March 27, when California's Great America opens its final season. Frontier City is the one park still listed as to be announced."
+    ],
+    "facts": [
+      "First to open: Six Flags Over Texas \u2014 February 13, 2027",
+      "March: Carowinds and Six Flags Over Georgia, March 13; Kings Dominion, March 20; California's Great America (final season) and Six Flags Great Adventure, March 27",
+      "April: Kings Island and Six Flags New England, April 17; Six Flags Great America, April 24",
+      "May: Cedar Point and Dorney Park, May 1; Canada's Wonderland, May 2; Six Flags Darien Lake, May 14",
+      "Still TBA: Frontier City",
+      "Note: Dates are subject to change \u2014 check each park's official calendar"
+    ]
+  },
   "wdw-2027-dining-plans": {
     "kicker": "Walt Disney World \u2022 Dining Plans",
     "title": "Disney World's 2027 Dining Plans Are in Effect",
@@ -467,7 +490,7 @@
     ]
   }
 };
-        var order = ["wdw-2027-dining-plans", "ohana-kona-reopen", "seaworld-san-diego-closed", "disneyland-hours-update", "aulani-cashless", "wdw-late-january-hours", "pins-changes-january", "josh-damaro-runs-disney", "rose-parade-2027", "happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
+        var order = ["wdw-2027-dining-plans", "six-flags-2027-opening-dates", "ohana-kona-reopen", "seaworld-san-diego-closed", "disneyland-hours-update", "aulani-cashless", "wdw-late-january-hours", "pins-changes-january", "josh-damaro-runs-disney", "rose-parade-2027", "happy-new-year-2027", "disneyland-early-close", "magic-mountain-closure", "ride-closures-board"];
         var current = null;
 
         var grid = document.getElementById('gridView');
